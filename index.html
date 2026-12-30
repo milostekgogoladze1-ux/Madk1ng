@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Oficjalna strona Oleksandra Gogoladze — Madk1ng. Profil, statystyki, osiągnięcia i sprzęt.">
+  <meta name="theme-color" content="#09080d">
+  <title>Oleksandr Gogoladze | Madk1ng</title>
+  <style>
+    :root {
+      --bg: #09080d;
+      --panel: #121019;
+      --panel-2: #171321;
+      --purple: #9560e8;
+      --purple-light: #bd9aff;
+      --text: #f5f2fa;
+      --muted: #9c95a8;
+      --line: #292235;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(940px, calc(100% - 36px)); margin: 0 auto; }
+    header {
+      height: 66px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-size: 13px; font-weight: 800; letter-spacing: .16em; color: var(--purple-light); }
+    nav { display: flex; gap: 20px; font-size: 12px; color: var(--muted); }
+    nav a:hover, .social a:hover { color: var(--purple-light); }
+    .hero { text-align: center; padding: 78px 0 42px; }
+    .eyebrow { color: var(--purple-light); font-size: 11px; letter-spacing: .22em; font-weight: 700; }
+    h1 { font-size: clamp(30px, 6vw, 52px); line-height: 1.08; margin: 13px 0 8px; letter-spacing: -.04em; }
+    .nick { color: var(--purple-light); font-size: 18px; font-weight: 650; }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 39px;
+      padding: 0 17px; border: 1px solid var(--line); border-radius: 7px;
+      background: var(--panel); color: var(--text); font-size: 12px; font-weight: 650;
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--purple); border-color: var(--purple); color: white; }
+    .btn:hover { filter: brightness(1.12); }
+    section { padding: 27px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    h2 { margin: 0; font-size: 15px; letter-spacing: .01em; }
+    .hint { color: var(--muted); font-size: 11px; }
+    .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .stat, .panel {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 9px;
+    }
+    .stat { padding: 17px 12px; text-align: center; }
+    .stat strong { display: block; font-size: 23px; color: var(--purple-light); line-height: 1.25; }
+    .stat span { color: var(--muted); font-size: 10px; letter-spacing: .08em; }
+    .panel { padding: 17px; }
+    .achievement-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .achievement { padding: 13px; background: var(--panel-2); border-radius: 7px; border: 1px solid var(--line); }
+    .achievement strong { display: block; font-size: 12px; margin-bottom: 3px; }
+    .achievement span { color: var(--muted); font-size: 11px; }
+    details { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+    summary { cursor: pointer; list-style: none; padding: 16px 18px; font-size: 13px; font-weight: 700; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; float: right; color: var(--purple-light); font-size: 18px; line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    .gear { padding: 0 18px 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }
+    .gear-item { border-top: 1px solid var(--line); padding-top: 9px; }
+    .gear-item span { display: block; color: var(--muted); font-size: 10px; }
+    .gear-item strong { font-size: 12px; font-weight: 600; }
+    .social { display: flex; flex-wrap: wrap; gap: 9px; }
+    .social a { border: 1px solid var(--line); background: var(--panel); border-radius: 7px; padding: 10px 14px; font-size: 12px; }
+    footer { border-top: 1px solid var(--line); margin-top: 35px; padding: 20px 0 28px; color: var(--muted); font-size: 10px; text-align: center; }
+    @media (max-width: 650px) {
+      nav { gap: 11px; }
+      nav a:nth-child(2), nav a:nth-child(3) { display: none; }
+      .hero { padding-top: 60px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:last-child { grid-column: span 2; }
+      .achievement-list { grid-template-columns: 1fr; }
+      .gear { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#">PLAYER / PROFILE</a>
+      <nav>
+        <a href="#stats">Statystyki</a>
+        <a href="#achievements">Osiągnięcia</a>
+        <a href="#gear">Sprzęt</a>
+        <a href="#social">Social</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="eyebrow">OFFICIAL PLAYER PROFILE</div>
+        <h1>Oleksandr Gogoladze</h1>
+        <div class="nick">Madk1ng</div>
+        <div class="actions">
+          <a class="btn primary" href="https://www.faceit.com/pl/players/Talent_San1a" target="_blank" rel="noopener">FACEIT</a>
+          <a class="btn" href="https://steamcommunity.com/id/Medk1ng/" target="_blank" rel="noopener">STEAM</a>
+          <a class="btn" href="#gear">SPRZĘT</a>
+          <a class="btn" href="#donate">DONATE</a>
+        </div>
+      </div>
+
+      <section id="stats">
+        <div class="section-head"><h2>Statystyki</h2><span class="hint">CS2 / FACEIT</span></div>
+        <div class="stats">
+          <div class="stat"><strong>—</strong><span>ELO</span></div>
+          <div class="stat"><strong>—</strong><span>K/D</span></div>
+          <div class="stat"><strong>—</strong><span>ADR</span></div>
+          <div class="stat"><strong>—</strong><span>WIN RATE</span></div>
+          <div class="stat"><strong>—</strong><span>HS %</span></div>
+        </div>
+      </section>
+
+      <section id="achievements">
+        <div class="section-head"><h2>Osiągnięcia i turnieje</h2><span class="hint">Wyniki</span></div>
+        <div class="achievement-list">
+          <div class="achievement"><strong>Najwyższe ELO</strong><span>Uzupełnij wynik</span></div>
+          <div class="achievement"><strong>Turniej</strong><span>Nazwa / miejsce / rok</span></div>
+          <div class="achievement"><strong>Osiągnięcie</strong><span>Dodaj swój sukces</span></div>
+        </div>
+      </section>
+
+      <section id="gear">
+        <div class="section-head"><h2>Mój sprzęt</h2></div>
+        <details>
+          <summary>Pokaż sprzęt i specyfikację PC</summary>
+          <div class="gear">
+            <div class="gear-item"><span>Mysz</span><strong>Wpisz model</strong></div>
+            <div class="gear-item"><span>Klawiatura</span><strong>Wpisz model</strong></div>
+            <div class="gear-item"><span>Monitor</span><strong>Wpisz model</strong></div>
+            <div class="gear-item"><span>Słuchawki</span><strong>Wpisz model</strong></div>
+            <div class="gear-item"><span>Procesor</span><strong>Wpisz model</strong></div>
+            <div class="gear-item"><span>Karta graficzna</span><strong>Wpisz model</strong></div>
+            <div class="gear-item"><span>RAM</span><strong>Wpisz pojemność i taktowanie</strong></div>
+            <div class="gear-item"><span>Płyta główna</span><strong>Wpisz model</strong></div>
+          </div>
+        </details>
+      </section>
+
+      <section id="donate">
+        <div class="section-head"><h2>Wsparcie</h2></div>
+        <div class="panel">
+          <span class="hint">Link do wsparcia można dodać po skonfigurowaniu odpowiedniej usługi płatniczej.</span>
+          <div class="actions" style="justify-content:flex-start;margin-top:12px">
+            <a class="btn primary" href="#" aria-label="Link do donacji do uzupełnienia">DONATE — DODAJ LINK</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="social">
+        <div class="section-head"><h2>Social media</h2></div>
+        <div class="social">
+          <a href="#" target="_blank" rel="noopener">Instagram</a>
+          <a href="#" target="_blank" rel="noopener">YouTube</a>
+          <a href="#" target="_blank" rel="noopener">Kick</a>
+          <a href="#" target="_blank" rel="noopener">Twitch</a>
+          <a href="#" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </section>
+    </main>
+    <footer>© <span id="year"></span> Oleksandr Gogoladze · OFFICIAL WEBSITE</footer>
+  </div>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
